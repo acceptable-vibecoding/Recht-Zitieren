@@ -193,5 +193,6 @@ for (const s in C.STYLES) for (const t in C.TYPES) {
   const r = C.format(s, t, { authors: 'A, B', editors: 'C, D', title: 'T' });
   n++; assert(r.out.length || r.note, `${s}/${t} ohne Ausgabe`);
   r.out.forEach(o => assert(!/undefined/.test(o.html), `${s}/${t}: undefined in ${o.html}`));
+  r.out.forEach(o => assert(!/,(<\/[a-z]+>)*\.?$/.test(o.html), `${s}/${t}: Komma am Ende in ${o.html}`));
 }
 console.log(`ok – ${n} Prüfungen bestanden`);

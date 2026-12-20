@@ -508,7 +508,7 @@
     for (const k in data) d[k] = typeof data[k] === 'string' ? esc(data[k].trim()) : data[k];  // alle Eingaben escapen (Bookmarklet-Import!)
     const r = STYLES[styleKey].render(type, d, opt) || { out: [] };
     r.out = r.out.map(x => {
-      let h = x.html.replace(/\s+,/g, ',').replace(/ {2,}/g, ' ').trim();
+      let h = x.html.replace(/\s+,/g, ',').replace(/ {2,}/g, ' ').trim().replace(/,((?:<\/[a-z]+>)*)$/, '$1');   // leere Fundstelle: kein «,.» am Ende
       if (x.kind === 'fn') {
         if (opt.vgl) h = 'Vgl. ' + h;
         h = h.replace(/^((?:<[^>]+>)*)([a-zäöü])/, (m, t, c) => t + c.toUpperCase());   // Fussnote beginnt gross …
