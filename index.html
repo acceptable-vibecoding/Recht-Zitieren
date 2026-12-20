@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recht zitieren – Zitiergenerator für Schweizer Rechtsquellen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#111; --muted:#555; --line:#ddd; --soft:#f4f4f2; --accent:#C1121F; --accent-dark:#8E0D17; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#fff; }
+  a { color:var(--accent); } a:hover { color:var(--accent-dark); }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .wrap { max-width:1360px; margin:0 auto; }
+  .eyebrow { margin:0 0 12px; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+
+  header { border-bottom:1px solid var(--ink); padding:0 40px; }
+  header .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; min-height:72px; }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .mark { width:32px; height:32px; background:var(--accent); display:flex; align-items:center; justify-content:center; }
+  h1 { margin:0; font-size:20px; font-weight:700; letter-spacing:-.01em; }
+  .brand p { margin:0; font-size:13px; color:var(--muted); }
+  .ghost { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; border:1.5px solid var(--ink); color:var(--ink); text-decoration:none; font-size:14px; font-weight:600; }
+  .ghost:hover { color:var(--accent); border-color:var(--accent); }
+
+  main { padding:40px; }
+  main .wrap { display:flex; flex-wrap:wrap; gap:40px; align-items:flex-start; }
+  nav { flex:1 1 240px; max-width:280px; min-width:220px; }
+  #form-col { flex:999 1 420px; min-width:0; }
+  aside { flex:1 1 380px; max-width:460px; min-width:min(300px, 100%); position:sticky; top:24px; }
+  @media (max-width: 900px) { main { padding:24px 20px; } header, .bm { padding-left:20px; padding-right:20px; } nav, aside { max-width:none; position:static; } }
+
+  .styles { display:flex; flex-direction:column; border-top:1px solid var(--ink); }
+  .styles .group { margin:14px 0 6px; font-size:12px; color:var(--muted); }
+  .styles .group + .group, .styles button + .group { border-top:1px solid var(--line); padding-top:14px; margin-top:18px; }
+  .styles button { text-align:left; font-size:15px; min-height:44px; padding:10px 12px 10px 15px; border:0; border-left:3px solid transparent; background:none; cursor:pointer; }
+  .styles button:hover { background:var(--soft); }
+  .styles button[aria-pressed="true"] { font-weight:600; border-left-color:var(--accent); background:var(--soft); }
+  .src { margin:20px 0 0; font-size:13px; line-height:1.5; color:var(--muted); }
+  .check { display:flex; align-items:center; gap:8px; font-size:14px; margin-top:14px; cursor:pointer; }
+  .check input { width:18px; height:18px; margin:0; accent-color:var(--accent); }
+
+  .types { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:24px; border-bottom:1px solid var(--line); }
+  .types button { font-size:14px; min-height:40px; padding:0 14px; border:1.5px solid #ccc; background:#fff; cursor:pointer; }
+  .types button:hover { border-color:var(--ink); }
+  .types button[aria-pressed="true"] { font-weight:600; border-color:var(--ink); background:var(--ink); color:#fff; }
+  .fields { padding-top:24px; display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:14px 16px; }
+  .fields .wide { grid-column:1 / -1; }
+  .fields label { display:block; font-size:13px; color:#444; margin-bottom:4px; }
+  .fields input:not([type=checkbox]), .fields select, .fields textarea { width:100%; min-height:44px; padding:8px 12px; border:1.5px solid #ccc; background:#fff; border-radius:0; font-size:15px; }
+  .fields textarea { min-height:64px; resize:vertical; }
+  .fields input:focus, .fields select:focus, .fields textarea:focus { border-color:var(--ink); outline:none; box-shadow:0 0 0 1px var(--ink); }
+  .fields .check { margin-top:30px; }
+  .clear { margin-top:20px; font-size:14px; min-height:40px; padding:0 14px; border:1.5px solid #ccc; background:#fff; cursor:pointer; }
+  .clear:hover { border-color:var(--ink); }
+
+  .card { border:1.5px solid var(--ink); background:#fff; }
+  .card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px; background:var(--ink); color:#fff; }
+  .card-head h2 { margin:0; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+  .card-head .check { margin:0; font-size:13px; }
+  .out { padding:20px; border-bottom:1px solid var(--line); }
+  .out:last-child { border-bottom:0; }
+  .out .lbl { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0; font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+  .out .cite { margin-top:10px; font-family:"Source Serif 4", Georgia, "Times New Roman", serif; font-size:18px; line-height:1.5; overflow-wrap:anywhere; }
+  .out:first-child .cite { font-size:21px; }
+  .copy { font-size:13px; font-weight:600; min-height:36px; padding:0 14px; border:1.5px solid var(--ink); background:#fff; cursor:pointer; text-transform:none; letter-spacing:0; }
+  .out:first-child .copy { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .copy:hover { border-color:var(--accent); color:var(--accent); }
+  .out:first-child .copy:hover { background:var(--accent-dark); color:#fff; }
+  .note { padding:14px 20px; background:var(--soft); font-size:13px; line-height:1.5; color:#333; border-bottom:1px solid var(--line); }
+  .sc { font-variant:small-caps; }
+  details.all { margin-top:16px; border:1px solid var(--line); padding:14px 16px; }
+  details.all summary { cursor:pointer; font-size:14px; font-weight:600; }
+  .all h3 { font-size:13px; margin:18px 0 0; color:var(--accent); }
+  .all .out { padding:10px 0; border-bottom:1px solid var(--line); }
+  .all .cite { font-size:16px !important; margin-top:4px; }
+  .all .note { padding:8px 10px; margin-top:8px; border:0; }
+
+  .bm { border-top:1px solid var(--ink); background:var(--soft); padding:48px 40px; }
+  .bm .wrap { display:flex; flex-wrap:wrap; gap:40px; }
+  .bm-intro { flex:1 1 320px; max-width:420px; }
+  .bm h2 { margin:0 0 12px; font-size:28px; font-weight:700; letter-spacing:-.01em; }
+  .bm-intro p { margin:0 0 20px; font-size:15px; line-height:1.6; color:#333; }
+  .drag { display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:0 22px; background:var(--accent); color:#fff !important; text-decoration:none; font-weight:600; font-size:15px; cursor:grab; }
+  .steps { flex:999 1 520px; margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; }
+  .steps li { border-top:3px solid var(--ink); padding-top:14px; font-size:14px; line-height:1.55; color:#333; }
+  .steps b { display:block; margin-bottom:6px; font-size:13px; color:var(--accent); }
+  .fine { flex-basis:100%; margin:0; font-size:13px; color:var(--muted); }
+  #status { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:8px 16px; font-size:14px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  #status.show { opacity:1; }
+  @media (prefers-reduced-motion: reduce) { #status { transition:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 2h4v5h5v4h-5v5H7v-5H2V7h5z" fill="#fff"/></svg></div>
+      <div>
+        <h1>Recht zitieren</h1>
+        <p>Zitiergenerator für Schweizer Rechtsquellen</p>
+      </div>
+    </div>
+    <a class="ghost" href="#bookmarklet">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z"/></svg>
+      Bookmarklet installieren
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav aria-labelledby="h-style">
+      <p class="eyebrow" id="h-style">Zitierrichtlinie</p>
+      <div class="styles" id="styles"></div>
+      <p class="src" id="src"></p>
+      <label class="check" id="scWrap"><input type="checkbox" id="smallCaps"> Autorennamen in Kapitälchen statt kursiv</label>
+    </nav>
+
+    <section id="form-col" aria-labelledby="h-type">
+      <h2 class="eyebrow" id="h-type">Quellentyp</h2>
+      <div class="types" id="types" role="group" aria-labelledby="h-type"></div>
+      <form id="fields" class="fields" autocomplete="off"></form>
+      <button type="button" class="clear" id="clear">Felder leeren</button>
+    </section>
+
+    <aside aria-labelledby="h-out">
+      <div class="card">
+        <div class="card-head">
+          <h2 id="h-out">Zitat</h2>
+          <label class="check"><input type="checkbox" id="vgl"> mit «vgl.»</label>
+        </div>
+        <div id="result" aria-live="polite"></div>
+      </div>
+      <details class="all">
+        <summary>In allen Zitierrichtlinien vergleichen</summary>
+        <div id="allStyles"></div>
+      </details>
+    </aside>
+  </div>
+</main>
+
+<section class="bm" id="bookmarklet" aria-labelledby="h-bm">
+  <div class="wrap">
+    <div class="bm-intro">
+      <h2 id="h-bm">Zitieren direkt aus der Quelle</h2>
+      <p>Ziehen Sie den Knopf in Ihre Lesezeichenleiste. Auf Fedlex, bger.ch oder jeder anderen Seite füllt ein Klick das Formular aus.</p>
+      <a class="drag" id="bookmarklet-link" href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z"/></svg>
+        Zitieren
+      </a>
+    </div>
+    <ol class="steps">
+      <li><b>01 · Fedlex</b>Erlass öffnen, optional den Artikel markieren (z.B. «Art. 336 Abs. 1 lit. d»), klicken: Titel, Datum, SR-Nr. und bei gängigen Erlassen die Abkürzung werden übernommen.</li>
+      <li><b>02 · Bundesgericht</b>BGE oder Urteil auf bger.ch öffnen, klicken: Band, Teil und Seite bzw. Verfahrensnummer und Datum; eine markierte Erwägung ebenso.</li>
+      <li><b>03 · Jede Seite</b>«BGE 129 III 426 E. 3.1.1» oder «4A_109/2010» markieren. Ohne Markierung: Fachartikel-Metadaten oder Titel und URL als Internetquelle.</li>
+    </ol>
+    <p class="fine">Das Bookmarklet liest nur URL, Seitentitel, Markierung und Metadaten der aktuellen Seite und öffnet diese Seite damit. Es wird nichts gespeichert oder an Dritte gesendet. Übernommene Angaben bitte immer prüfen.</p>
+  </div>
+</section>
+<div id="status" role="status"></div>
+
+<script src="cite.js"></script>
+<script>
+(function () {
+  const { STYLES, TYPES, format, toText, parseImport, bookmarklet } = Cite;
+  const $ = id => document.getElementById(id);
+  const state = {};   // Feldwerte je Schlüssel, bleiben beim Typwechsel erhalten
+  let style = STYLES[localStorage.getItem('rz-style')] ? localStorage.getItem('rz-style') : 'fhnw-wr';
+  let type = 'law';
+
+  // Auswahl als Knopfleisten (aria-pressed) statt Dropdowns
+  function pressGroup(box, keys, label, current, onPick, groupOf) {
+    box.innerHTML = '';
+    let lastGroup;
+    for (const k of keys) {
+      const g = groupOf && groupOf(k);
+      if (g && g !== lastGroup) { const p = document.createElement('p'); p.className = 'group'; p.textContent = g; box.appendChild(p); lastGroup = g; }
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label(k); b.setAttribute('aria-pressed', k === current);
+      b.addEventListener('click', () => onPick(k));
+      box.appendChild(b);
+    }
+  }
+  const shortType = { law: 'Gesetz', bge: 'BGE', decision: 'Urteil', intl: 'EGMR / EuGH', botschaft: 'Botschaft', bulletin: 'Amtl. Bulletin', book: 'Buch', commentary: 'Kommentar', chapter: 'Sammelband', article: 'Zeitschrift', web: 'Internet', newspaper: 'Zeitung' };
+  function buildPickers() {
+    pressGroup($('styles'), Object.keys(STYLES), k => STYLES[k].label.replace(/^FHNW /, ''), style,
+      k => { style = k; localStorage.setItem('rz-style', k); buildPickers(); render(); },
+      k => k.startsWith('fhnw-') ? 'FHNW' : 'Weitere');
+    pressGroup($('types'), Object.keys(TYPES), k => shortType[k] || TYPES[k].label, type,
+      k => { type = k; buildPickers(); buildFields(); render(); });
+  }
+
+  function buildFields() {
+    const form = $('fields');
+    form.innerHTML = '';
+    for (const f of TYPES[type].fields) {
+      const id = 'f-' + f.key, wrap = document.createElement('div');
+      let el;
+      if (f.kind === 'check') {
+        wrap.innerHTML = `<label class="check"><input type="checkbox" id="${id}"> ${f.label}</label>`;
+        el = wrap.querySelector('input');
+        el.checked = !!state[f.key];
+      } else {
+        const lab = document.createElement('label');
+        lab.htmlFor = id; lab.textContent = f.label;
+        el = document.createElement(f.kind === 'textarea' ? 'textarea' : f.kind === 'select' ? 'select' : 'input');
+        if (f.kind === 'date') el.type = 'date';
+        if (f.kind === 'select') f.options.forEach(o => el.add(new Option(o || '—', o)));
+        if (f.ph) el.placeholder = f.ph;
+        if (f.list) {
+          const dl = document.createElement('datalist');
+          dl.id = id + '-list';
+          f.list.forEach(v => dl.appendChild(new Option(v)));
+          wrap.appendChild(dl);
+          el.setAttribute('list', dl.id);
+        }
+        el.id = id;
+        el.value = state[f.key] != null ? state[f.key] : (f.kind === 'select' ? f.options[0] : '');
+        wrap.prepend(lab);
+        wrap.appendChild(el);
+        if (f.kind === 'textarea' || /title/i.test(f.key)) wrap.className = 'wide';
+      }
+      el.addEventListener('input', () => { state[f.key] = el.type === 'checkbox' ? el.checked : el.value; render(); });
+      form.appendChild(wrap);
+    }
+  }
+
+  function data() {
+    const d = {};
+    for (const f of TYPES[type].fields) d[f.key] = state[f.key] != null ? state[f.key] : (f.kind === 'select' ? f.options[0] : f.kind === 'check' ? false : '');
+    return d;
+  }
+  const opts = () => ({ vgl: $('vgl').checked, smallCaps: $('smallCaps').checked });
+
+  function block(r, withCopy) {
+    let h = r.note ? `<div class="note">${r.note}</div>` : '';
+    r.out.forEach((o, i) => {
+      h += `<div class="out"><p class="lbl"><span>${o.label}</span>${withCopy ? `<button type="button" class="copy" data-i="${i}">Kopieren</button>` : ''}</p><div class="cite">${o.html}</div></div>`;
+    });
+    return h;
+  }
+
+  let last;
+  function render() {
+    const st = STYLES[style];
+    $('src').innerHTML = `Grundlage: <a href="${st.url}" target="_blank" rel="noopener">${st.source}</a>`;
+    $('scWrap').hidden = style !== 'fhnw-wr';
+    if (!Object.values(state).some(Boolean)) {   // leeres Formular: keine Zitat-Bruchstücke zeigen
+      last = { out: [] };
+      $('result').innerHTML = '<div class="note">Füllen Sie links die Angaben aus oder übernehmen Sie eine Quelle mit dem Bookmarklet.</div>';
+      $('allStyles').innerHTML = '';
+      return;
+    }
+    last = format(style, type, data(), opts());
+    // Hinweis unter die Zitate, damit das Hauptzitat oben steht
+    $('result').innerHTML = block({ out: last.out }, true) + (last.note ? `<div class="note">${last.note}</div>` : '');
+    $('allStyles').innerHTML = Object.keys(STYLES).filter(k => k !== style)
+      .map(k => `<h3>${STYLES[k].label}</h3>` + block(format(k, type, data(), opts()), false)).join('');
+  }
+
+  // Kopiert formatiert (für Word: kursiv/Kapitälchen bleiben) und als reiner Text
+  async function copy(html) {
+    const rich = html.replace(/class="sc"/g, 'style="font-variant:small-caps"');
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([rich], { type: 'text/html' }),
+        'text/plain': new Blob([toText(html)], { type: 'text/plain' }) })]);
+    } catch (e) {
+      await navigator.clipboard.writeText(toText(html));   // Browser ohne ClipboardItem: nur Text
+    }
+    const st = $('status'); st.textContent = 'Kopiert'; st.classList.add('show');
+    setTimeout(() => st.classList.remove('show'), 1200);
+  }
+  $('result').addEventListener('click', e => { const i = e.target.dataset.i; if (i != null) copy(last.out[i].html); });
+
+  $('vgl').addEventListener('change', render);
+  $('smallCaps').addEventListener('change', render);
+  $('clear').addEventListener('click', () => { for (const k in state) delete state[k]; buildFields(); render(); });
+
+  // Import aus dem Bookmarklet (#u=…&t=…&s=…&m=…)
+  function importHash() {
+    if (!location.hash.includes('u=')) return;
+    const r = parseImport(Object.fromEntries(new URLSearchParams(location.hash.slice(1))));
+    for (const k in state) delete state[k];
+    Object.assign(state, r.data);
+    type = r.type;
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  window.addEventListener('hashchange', () => { if (location.hash.includes('u=')) { importHash(); buildPickers(); buildFields(); render(); } });
+
+  $('bookmarklet-link').href = bookmarklet(location.origin + location.pathname);
+  $('bookmarklet-link').addEventListener('click', e => { e.preventDefault(); alert('Bitte in die Lesezeichenleiste ziehen.'); });
+  importHash();
+  buildPickers();
+  buildFields();
+  render();
+})();
+</script>
+</body>
+</html>
