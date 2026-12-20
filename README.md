@@ -105,3 +105,7 @@ node test.js
 Die Tests prüfen die Ausgabe gegen die wörtlichen Beispiele der Richtlinien, den Bookmarklet-Import (Fedlex, bger.ch, markierter Text), das Escaping importierter Daten und alle Kombinationen von Richtlinie und Quellentyp auf leere Felder.
 
 Eine neue Richtlinie ist ein Eintrag in `STYLES` in `cite.js` mit `label`, `url` und einer `render(type, d, opt)`-Funktion; die Oberfläche übernimmt sie automatisch.
+
+## Lizenz
+
+[MIT](LICENSE)

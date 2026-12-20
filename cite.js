@@ -316,14 +316,14 @@
         case 'bulletin': return { note: 'Im Leitfaden nicht geregelt – analog gebildet.', out: [TX('Im Text', `(AB ${d.year} ${d.council} ${d.page})`)] };
         case 'book': {
           const who = A.length ? names(A) : names(E) + ' (Hg.).';
-          return { out: [TX('Im Text', inText(A.length ? A : E, d.year, d.pin)),
+          return { out: [TX('Im Text', inText(A.length ? A : E, d.year, pinText(d, true))),
             L('Literaturverzeichnis', `${who} (${d.year}). ${d.title}.${pre(' ', d.subtitle && d.subtitle + '.')}${aufl}${pre(' ', d.publisher && d.publisher + '.')}${link}`)] };
         }
         case 'commentary': return { note: 'Im Leitfaden nicht geregelt – als Beitrag im Herausgeberwerk gebildet.', out: [TX('Im Text', inText(A, d.year, `Art. ${d.pinArt} ${d.pinType || 'N'} ${d.pin}`)),
           L('Literaturverzeichnis', `${names(A)} (${d.year}). ${d.articles}. In: ${names(E)} (Hg.). ${d.title}.${aufl}${pre(' ', d.publisher && d.publisher + '.')}`)] };
-        case 'chapter': return { out: [TX('Im Text', inText(A, d.year, d.pin)),
+        case 'chapter': return { out: [TX('Im Text', inText(A, d.year, pinText(d, true))),
           L('Literaturverzeichnis', `${names(A)} (${d.year}). ${d.title}. In: ${d.fs ? 'FS ' + d.fs : names(E) + ' (Hg.). ' + d.bookTitle}.${pre(' ', d.publisher && d.publisher + '.')} S. ${d.pageFrom}–${d.pageTo}.${link}`)] };
-        case 'article': return { out: [TX('Im Text', inText(A, d.year, d.pin)),
+        case 'article': return { out: [TX('Im Text', inText(A, d.year, pinText(d, true))),
           L('Literaturverzeichnis', `${names(A)} (${d.year}). ${d.title}. In: ${d.journal}.${pre(' ', d.vol && d.vol + '. Jg.')}${pre(' ', d.issue && '(' + d.issue + ').')} S. ${d.pageFrom}–${d.pageTo}.${link}`)] };
         case 'web': return { out: [TX('Im Text', inText(A, yearOf(d.date) || 'o.J.', d.pin)),
           L('Literaturverzeichnis', `${names(A)} (${yearOf(d.date) || 'o.J.'}). ${d.title}.${pre(' In: ', d.site && d.site + '.')}${pre(' ', d.date && dPad(d.date) + '.')} URL: ${d.url} [Zugriff: ${dPad(d.accessed)}].`)] };
@@ -414,13 +414,13 @@
           FNt('Fussnote', `${post(d.abbr, '-')}${shortNames(A)}, Art. ${d.pinArt} ${d.pinType || 'N'} ${d.pin}`),
           L('Literaturverzeichnis', `${listNames(A)}, ${d.articles}, in: ${eds(E)}, ${d.title}${pre(', Band ', d.volume)}, ${aufl}${places(d.places)} ${d.year}.`)] };
         case 'chapter': return { out: [
-          FNt('Erstzitat (Fussnote)', `${fnNames(A)}, ${d.title}, in: ${d.fs ? 'FS ' + d.fs.split(/\s+/).pop() : d.bookTitle}, ${d.year}, S. ${d.pageFrom}${d.pin ? ` (${d.pin})` : ''}`),
+          FNt('Erstzitat (Fussnote)', `${fnNames(A)}, ${d.title}, in: ${d.fs ? 'FS ' + d.fs.split(/\s+/).pop() : d.bookTitle}, ${d.year}, S. ${d.pageFrom}${d.pin ? ` (${pinText(d, true)})` : ''}`),
           folge(A),
           L('Literaturverzeichnis', `${listNames(A)}, ${d.title}, in: ${eds(E)}, ${d.fs ? 'FS ' + d.fs : d.bookTitle}, ${aufl}${places(d.places)} ${d.year}, S. ${d.pageFrom}-${d.pageTo}.`)] };
         case 'article': {
           const src = d.vol ? `${d.journal} ${d.vol} (${d.year})` : `${d.journal} ${d.year}`;
           return { out: [
-            FNt('Erstzitat (Fussnote)', `${fnNames(A)}, ${d.title}, in: ${src}, S. ${d.pageFrom}${d.pin ? ` (${d.pin})` : ''}`),
+            FNt('Erstzitat (Fussnote)', `${fnNames(A)}, ${d.title}, in: ${src}, S. ${d.pageFrom}${d.pin ? ` (${pinText(d, true)})` : ''}`),
             folge(A),
             L('Literaturverzeichnis', `${listNames(A)}, ${d.title}, in: ${src}, S. ${d.pageFrom}-${d.pageTo}.`)] };
         }
