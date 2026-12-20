@@ -85,6 +85,11 @@ eq(out('fhnw-hsa', 'law', { title: 'Berner Gesetz über die Sozialhilfe', shortT
   'Berner Gesetz über die Sozialhilfe (Sozialhilfegesetz, SHG) vom 11. Juni 2001 (BSG 860.1)');
 eq(out('fhnw-hsa', 'law', { art: '19b', abs: '2', satz: '2', halbs: '1', abbr: 'ZGB' }, 'Im Text'), 'Art. 19b Abs. 2 Satz 2, 1. Halbsatz ZGB');
 eq(out('fhnw-hsa', 'law', { art: '21', ff: 'f.', abbr: 'ZGB' }, 'Im Text'), 'Art. 21 f. ZGB');
+// Fundstelle: Seiten ohne «S.», Randnoten mit «N»/«Rz.»
+eq(out('fhnw-hsa', 'book', { authors: 'Edelmann, Doris', year: '2018', pin: '82' }, 'Im Text'), '(Edelmann 2018: 82)');
+eq(out('fhnw-hsa', 'book', { authors: 'Gauch, Peter; Schluep, Walter R.; Schmid, Jörg', year: '2020', pinType: 'N', pin: '1234' }, 'Im Text'), '(Gauch et al. 2020: N 1234)');
+eq(out('fhnw-hsa', 'article', { authors: 'Muster, Max', year: '2020', pinType: 'Rz.', pin: '5' }, 'Im Text'), '(Muster 2020: Rz. 5)');
+eq(out('unibe', 'article', { authors: 'Muster, Max', title: 'T', journal: 'AJP', year: '2020', pageFrom: '100', pinType: 'N', pin: '5' }, 'Erstzitat'), 'M. MUSTER, T, in: AJP 2020, S. 100 (N 5).');
 eq(out('fhnw-hsa', 'bge', { vol: '131', part: 'IV', page: '25', erw: '3.1' }, 'Im Text'), '(BGE 131 IV 25 E. 3.1)');
 eq(out('fhnw-hsa', 'decision', { court: 'Bundesgericht', docket: '1P.228/2002', date: '2003-07-09' }, 'Im Text'), '(Urteil des Bundesgerichts 1P.228/2002 vom 9. Juli 2003)');
 eq(out('fhnw-hsa', 'decision', { courtAbbr: 'OGer LU', journal: 'ZBJV', jVol: '143', jYear: '2007', jPage: '290', erw: '3.3.2' }, 'Im Text'), '(OGer LU in ZBJV 143 (2007) 290 E. 3.3.2)');
@@ -193,5 +198,6 @@ for (const s in C.STYLES) for (const t in C.TYPES) {
   const r = C.format(s, t, { authors: 'A, B', editors: 'C, D', title: 'T' });
   n++; assert(r.out.length || r.note, `${s}/${t} ohne Ausgabe`);
   r.out.forEach(o => assert(!/undefined/.test(o.html), `${s}/${t}: undefined in ${o.html}`));
+  r.out.forEach(o => assert(!/,(<\/[a-z]+>)*\.?$/.test(o.html), `${s}/${t}: Komma am Ende in ${o.html}`));
 }
 console.log(`ok – ${n} Prüfungen bestanden`);
